@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>克劳斯钱币目录查询</title>
 <meta name="description" content="输入钱币名称、俗称、目录号或照片，查询 Krause 世界硬币标准目录中的数据与目录图片。">
-<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
@@ -56,10 +55,26 @@
   <span>数据与图片整理自 Krause《Standard Catalog of World Coins》各卷 PDF，价格表为目录原值（通常为美元），仅供参考。</span>
 </footer>
 
-<script src="data/meta.js"></script>
-<script src="data/coins.js"></script>
-<script src="data/phash.js"></script>
-<script src="aliases.js"></script>
-<script src="app.js"></script>
+<script>
+/* *.github.io 直连较慢时，样式/脚本改走 jsDelivr 同一仓库 CDN；本地 file:// 等仍用相对路径 */
+(function () {
+  var host = location.hostname || '';
+  var useCdn = /^https?:$/.test(location.protocol) && /(^|\.)github\.io$/i.test(host);
+  var CDN = 'https://cdn.jsdelivr.net/gh/Wyb20070907/Wyb20070907.github.io@main/';
+  window.ASSET_BASE = useCdn ? CDN : '';
+  function addCss(href, fallback) {
+    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
+    if (fallback) l.onerror = function () { addCss(fallback, null); };
+    document.head.appendChild(l);
+  }
+  addCss(window.ASSET_BASE + 'style.css', useCdn ? 'style.css' : null);
+  ['data/meta.js', 'data/coins.js', 'data/phash.js', 'aliases.js', 'app.js'].forEach(function (src) {
+    var s = document.createElement('script');
+    s.src = window.ASSET_BASE + src;
+    if (useCdn) s.onerror = function () { var f = document.createElement('script'); f.src = src; document.head.appendChild(f); };
+    document.head.appendChild(s);
+  });
+})();
+</script>
 </body>
 </html>

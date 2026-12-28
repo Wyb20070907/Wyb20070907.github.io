@@ -2,6 +2,8 @@
 (function () {
   'use strict';
   var COINS = window.COINS || [], META = window.META || {}, PHASH = window.PHASH || {}, ALIASES = window.ALIASES || [];
+  var ASSET = window.ASSET_BASE || '';
+  function asset(p) { return ASSET + p; }
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function unique(a) { var o = {}, r = []; a.forEach(function (x) { if (x && !o[x]) { o[x] = 1; r.push(x); } }); return r; }
@@ -121,7 +123,7 @@
   /* ---------- 列表渲染 ---------- */
   function cardHTML(c) {
     var im = c.img && c.img[0];
-    var thumb = im ? '<img loading="lazy" src="img/' + esc(im) + '" alt="">' : '<div class="noimg">无目录图</div>';
+    var thumb = im ? '<img loading="lazy" src="' + esc(asset('img/' + im)) + '" onerror="this.onerror=null;this.src=\'img/' + esc(im) + '\'" alt="">' : '<div class="noimg">无目录图</div>';
     var sim = (state.mode === 'photo' && state.rank && state.rank[c.id]) ? '<span class="sim">候选 #' + state.rank[c.id] + '</span>' : '';
     var yr = (c.years && c.years.length) ? '<span class="year">' + esc(c.years.length > 1 ? c.years[0] + '–' + c.years[c.years.length - 1] : c.years[0]) + '</span>' : '';
     var meta = [c.country, c.period, c.w, c.dia].filter(Boolean).join(' · ');
@@ -197,8 +199,8 @@
     h += '<div class="dsub">' + esc(c.country) + ' · ' + esc(c.countryEn) + '</div></div>';
     h += '<div class="gallery">';
     if (c.img && c.img.length) {
-      h += '<div class="mainimg"><img id="dMain" src="img/' + esc(c.img[0]) + '" alt="' + esc(c.name) + ' 目录图"></div>';
-      if (c.img.length > 1) h += '<div class="thumbs">' + c.img.map(function (f, i) { return '<img data-src="img/' + esc(f) + '" src="img/' + esc(f) + '" class="' + (i === 0 ? 'on' : '') + '" alt="图 ' + (i + 1) + '">'; }).join('') + '</div>';
+      h += '<div class="mainimg"><img id="dMain" src="' + esc(asset('img/' + c.img[0])) + '" onerror="this.onerror=null;this.src=\'img/' + esc(c.img[0]) + '\'" alt="' + esc(c.name) + ' 目录图"></div>';
+      if (c.img.length > 1) h += '<div class="thumbs">' + c.img.map(function (f, i) { return '<img data-src="' + esc(asset('img/' + f)) + '" src="' + esc(asset('img/' + f)) + '" onerror="this.onerror=null;this.src=\'img/' + esc(f) + '\'" class="' + (i === 0 ? 'on' : '') + '" alt="图 ' + (i + 1) + '">'; }).join('') + '</div>';
     } else {
       h += '<div class="mainimg"><div class="noimg">该条目在目录 PDF 中未裁出目录图</div></div>';
     }
