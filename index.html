@@ -60,7 +60,7 @@
 (function () {
   var host = location.hostname || '';
   var useCdn = /^https?:$/.test(location.protocol) && /(^|\.)github\.io$/i.test(host);
-  var CDN = 'https://cdn.jsdelivr.net/gh/Wyb20070907/Wyb20070907.github.io@main/';
+  var CDN = 'https://cdn.jsdelivr.net/gh/Wyb20070907/Wyb20070907.github.io@4963f2273e226c8c09a06b0d3971710aa3890e24/';
   window.ASSET_BASE = useCdn ? CDN : '';
   function addCss(href, fallback) {
     var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = href;
