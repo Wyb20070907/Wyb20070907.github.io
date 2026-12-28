@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>克劳斯钱币目录查询</title>
+<meta name="description" content="输入钱币名称、俗称、目录号或照片，查询 Krause 世界硬币标准目录中的数据与目录图片。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="topinner">
+    <div class="brandrow">
+    <div class="brand">
+      <div class="logo">泉</div>
+      <div>
+        <h1>克劳斯钱币目录查询</h1>
+        <p class="sub">名称 · 俗称 · 目录号 · 年份，或上传钱币照片找目录图</p>
+      </div>
+    </div>
+    <div class="searchbar">
+      <input id="q" type="search" placeholder="如：袁大头、船洋、乾隆通宝、熊猫币、Y# 329、panda" autocomplete="off" spellcheck="false">
+      <button id="btnSearch" class="primary">搜索</button>
+      <label class="upload" title="上传钱币照片，按目录图相似度找候选"><span aria-hidden="true">📷</span><span>照片找币</span><input id="photo" type="file" accept="image/*" aria-label="上传钱币照片"></label>
+    </div>
+    </div>
+    <div id="chips" class="chips" aria-label="热门俗称"></div>
+    <div class="filters">
+      <select id="fCountry" aria-label="国家或地区"><option value="">全部国家/地区</option></select>
+      <select id="fPeriod" aria-label="时期"><option value="">全部时期</option></select>
+      <select id="fMetal" aria-label="材质"><option value="">全部材质</option></select>
+      <label class="chk"><input id="fImg" type="checkbox"> 仅看有目录图</label>
+      <span id="stat" class="stat"></span>
+    </div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="results">
+    <div id="photoNote" class="photoNote" hidden></div>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden></div>
+    <button id="more" class="more" hidden></button>
+  </section>
+  <aside id="detail" class="detail" aria-live="polite">
+    <div class="hint">
+      <div class="hint-ico">🪙</div>
+      <p>点击左侧任一条目<br>查看详细数据、评级价格与目录图片</p>
+      <p class="hint-small">也可以直接上传钱币照片，按目录图相似度找候选</p>
+    </div>
+  </aside>
+</main>
+
+<footer class="foot">
+  <span id="footStat"></span>
+  <span>数据与图片整理自 Krause《Standard Catalog of World Coins》各卷 PDF，价格表为目录原值（通常为美元），仅供参考。</span>
+</footer>
+
+<script src="data/meta.js"></script>
+<script src="data/coins.js"></script>
+<script src="data/phash.js"></script>
+<script src="aliases.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
