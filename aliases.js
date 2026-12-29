@@ -19,5 +19,18 @@ window.ALIASES = [
   { k: ['苏维埃币', '苏区币', '苏维埃', '红军币'], test: function (c) { return c.period === '苏维埃'; } },
   { k: ['伪满洲国', '满洲国', '满洲币', '康德'], test: function (c) { return c.period === '日伪政权'; } },
   { k: ['台湾硬币', '台币', '新台币'], test: function (c) { return c.country === '中国台湾'; } },
-  { k: ['香港硬币', '港币', '港英硬币', '紫荆花硬币'], test: function (c) { return c.country === '中国香港'; } }
+  { k: ['香港硬币', '港币', '港英硬币', '紫荆花硬币'], test: function (c) { return c.country === '中国香港'; } },
+  { k: ['英国马剑', '马剑', '马剑图', '圣乔治马剑'], test: function (c) { return (c.tag === 'gb' || c.tag === 'gb19') && /ST\.? GEORGE|SLAYING THE DRAGON/i.test(c.desc || ''); } },
+  { k: ['马剑银币', '银马剑', '马剑银元'], test: function (c) { return (c.tag === 'gb' || c.tag === 'gb19') && /ST\.? GEORGE|SLAYING THE DRAGON/i.test(c.desc || '') && !/\bGold\b|AGW/i.test(c.desc || '') && /\bSilver\b/i.test(c.desc || ''); } },
+  { k: ['马剑克朗'], test: function (c) { return (c.tag === 'gb' || c.tag === 'gb19') && /ST\.? GEORGE|SLAYING THE DRAGON/i.test(c.desc || '') && !/\bGold\b|AGW/i.test(c.desc || '') && /CROWN/i.test(c.denom || ''); } },
+  { k: ['马剑金币'], test: function (c) { return (c.tag === 'gb' || c.tag === 'gb19') && /ST\.? GEORGE|SLAYING THE DRAGON/i.test(c.desc || '') && /\bGold\b|AGW/i.test(c.desc || ''); } },
+  { k: ['高冠马剑'], test: function (c) { return c.tag === 'gb19' && /^KM# 765/.test(c.cat || ''); } },
+  { k: ['披纱马剑'], test: function (c) { return c.tag === 'gb19' && /^KM# 783/.test(c.cat || ''); } },
+  { k: ['马剑镍币', '镍马剑'], test: function (c) { return c.tag === 'gb' && /^KM# 880/.test(c.cat || ''); } },
+  { k: ['索维林', 'sovereign', '索维林金币'], test: function (c) { return (c.tag === 'gb' || c.tag === 'gb19') && /SOVEREIGN/i.test(c.denom); } },
+  { k: ['戎装马克', '戎装双人像'], test: function (c) { return c.country === '德国' && /uniformed/i.test(c.desc || ''); } },
+  { k: ['戎装威廉', '戎装威廉二世', '威廉二世戎装', '普鲁士戎装'], test: function (c) { return /^德国·普鲁士/.test(c.name || '') && /uniformed/i.test(c.desc || ''); } },
+  { k: ['戎装', '戎装像', '戎装币'], test: function (c) { return /uniformed/i.test(c.desc || ''); } },
+  { k: ['德国马克', '帝国马克', '德意志马克', '德意志帝国', '德意志', '德国硬币', '德国币', '德国'], test: function (c) { return c.country === '德国'; } },
+  { k: ['普鲁士', '普鲁士马克', '普鲁士银币', '普鲁士金币', '普鲁士邦', 'preussen'], test: function (c) { return /^德国·普鲁士/.test(c.name || ''); } }
 ];

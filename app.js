@@ -8,7 +8,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
   function unique(a) { var o = {}, r = []; a.forEach(function (x) { if (x && !o[x]) { o[x] = 1; r.push(x); } }); return r; }
 
-  var CHIPS = ['袁大头', '孙小头', '船洋', '光绪元宝', '大清银币', '乾隆通宝', '五帝钱', '熊猫币', '长城币', '硬分币', '梅花五角', '坐洋', '站洋', '日本龙洋', '苏维埃币', '伪满洲国', '香港硬币', '台湾硬币'];
+  var CHIPS = ['袁大头', '孙小头', '船洋', '英国马剑', '戎装马克', '普鲁士', '德意志帝国', '光绪元宝', '大清银币', '乾隆通宝', '五帝钱', '熊猫币', '长城币', '硬分币', '梅花五角', '坐洋', '站洋', '日本龙洋', '苏维埃币', '伪满洲国', '香港硬币', '台湾硬币'];
   var PERIOD_ORDER = ['明清', '清代', '清末民初', '民国', '苏维埃', '日伪政权', '中华人民共和国', '台湾'];
   var METALS = [
     ['银', /silver|银/], ['金', /gold|金/], ['镍', /nickel|镍/], ['铝', /alumin[ui]?m|铝/],
@@ -64,7 +64,7 @@
   }
   function fillPeriods() {
     var country = state.country;
-    var list = unique(COINS.filter(function (c) { return !country || c.country === country; }).map(function (c) { return c.period; }));
+    var list = unique(COINS.filter(function (c) { return !country || c.country === country; }).map(function (c) { return c.period; }).filter(Boolean));
     list.sort(function (a, b) { var ia = PERIOD_ORDER.indexOf(a), ib = PERIOD_ORDER.indexOf(b); if (ia < 0) ia = 99; if (ib < 0) ib = 99; return ia - ib || (a < b ? -1 : 1); });
     var sel = $('fPeriod');
     sel.innerHTML = '<option value="">全部时期</option>';
@@ -425,7 +425,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     buildSelects();
-    $('footStat').textContent = '已收录 ' + (META.count || COINS.length) + ' 条目录条目，其中 ' + (META.withImage || 0) + ' 条含目录图，共 ' + (META.images || 0) + ' 张插图；覆盖中国各时期、中国香港、中国台湾、英国、日本、墨西哥、法属印度支那。';
+    $('footStat').textContent = '已收录 ' + (META.count || COINS.length) + ' 条目录条目，其中 ' + (META.withImage || 0) + ' 条含目录图，共 ' + (META.images || 0) + ' 张插图；覆盖：' + unique(COINS.map(function (c) { return c.country; })).join('、') + '。';
 
     $('btnSearch').addEventListener('click', run);
     $('q').addEventListener('keydown', function (e) { if (e.key === 'Enter') { run(); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
